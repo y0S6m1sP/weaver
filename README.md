@@ -1,28 +1,26 @@
-This is a Kotlin Multiplatform project targeting Desktop (JVM).
+# Weaver
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-    - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-    - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-      For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-      the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-      Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-      folder is the appropriate location.
+An automated tool that runs CodeQL queries for reachability analysis and calculates risk scores with OSV, NVD, and Maven Central.
 
-### Build and Run Desktop (JVM) Application
+### Build
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
+This project is not tested in production and is only recommended to run on the development version. JBR 21 is required by Jewel. If you are using IntelliJ IDEA, you can easily download it from the SDK settings.
 
-- on macOS/Linux
-  ```shell
+Before
+
+```shell
   ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
+```
 
----
+Run tools setup first
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+```shell
+  ./gradlew setupExternalTools
+ ```
+
+### QL Queries
+
+1. Download the specific queries from https://github.com/y0S6m1sP/weaver-codeql-queries.
+2. Copy all queries under the `/queries` folder (except `*.yml` files) and put them into `weaver/composeApp/src/jvmMain/resources/scripts/reachability`.
+
+Updating `manifest.txt` is required when adding new queries.
