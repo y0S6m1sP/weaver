@@ -1,0 +1,294 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 6,
+    "identityHash": "32bac3c0ddd9ac8a7d21a07e4d6242a3",
+    "entities": [
+      {
+        "tableName": "projects",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `sourcePath` TEXT NOT NULL, `projectPath` TEXT NOT NULL, `javaVersionPath` TEXT, `status` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourcePath",
+            "columnName": "sourcePath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "projectPath",
+            "columnName": "projectPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "javaVersionPath",
+            "columnName": "javaVersionPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "vulnerabilities",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `projectPath` TEXT NOT NULL, `vulnerabilityId` TEXT NOT NULL, `severity` TEXT NOT NULL, `description` TEXT NOT NULL, `dataSource` TEXT NOT NULL, `cvssScore` REAL NOT NULL, `artifactName` TEXT NOT NULL, `artifactVersion` TEXT NOT NULL, `artifactType` TEXT NOT NULL, `reachabilityLevel` INTEGER NOT NULL, `isReachabilityChecked` INTEGER NOT NULL, `isReachabilitySupported` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "projectPath",
+            "columnName": "projectPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "vulnerabilityId",
+            "columnName": "vulnerabilityId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "severity",
+            "columnName": "severity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataSource",
+            "columnName": "dataSource",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cvssScore",
+            "columnName": "cvssScore",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artifactName",
+            "columnName": "artifactName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artifactVersion",
+            "columnName": "artifactVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "artifactType",
+            "columnName": "artifactType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reachabilityLevel",
+            "columnName": "reachabilityLevel",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isReachabilityChecked",
+            "columnName": "isReachabilityChecked",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isReachabilitySupported",
+            "columnName": "isReachabilitySupported",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "dependency_health_summaries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`projectPath` TEXT NOT NULL, `dependencyKey` TEXT NOT NULL, `group` TEXT NOT NULL, `name` TEXT NOT NULL, `version` TEXT NOT NULL, `purl` TEXT, `cpe` TEXT, `ecosystem` TEXT, `repositoryUrl` TEXT, `websiteUrl` TEXT, `bomRef` TEXT, `buildSystem` TEXT, `analysisStatus` TEXT NOT NULL, `analysisError` TEXT, `updatedAt` TEXT, `overallScore` INTEGER, `riskLevel` TEXT, `confidence` INTEGER, `vector1Score` INTEGER, `vector2Score` INTEGER, `vector3Score` INTEGER, `knownVulnerabilities` INTEGER, `lastUpdateTimestamp` TEXT, `isOutdated` INTEGER, `detailJson` TEXT, PRIMARY KEY(`projectPath`, `dependencyKey`))",
+        "fields": [
+          {
+            "fieldPath": "projectPath",
+            "columnName": "projectPath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dependencyKey",
+            "columnName": "dependencyKey",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "group",
+            "columnName": "group",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purl",
+            "columnName": "purl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "cpe",
+            "columnName": "cpe",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ecosystem",
+            "columnName": "ecosystem",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "repositoryUrl",
+            "columnName": "repositoryUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "websiteUrl",
+            "columnName": "websiteUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "bomRef",
+            "columnName": "bomRef",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "buildSystem",
+            "columnName": "buildSystem",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "analysisStatus",
+            "columnName": "analysisStatus",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "analysisError",
+            "columnName": "analysisError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "overallScore",
+            "columnName": "overallScore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "riskLevel",
+            "columnName": "riskLevel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "vector1Score",
+            "columnName": "vector1Score",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "vector2Score",
+            "columnName": "vector2Score",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "vector3Score",
+            "columnName": "vector3Score",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "knownVulnerabilities",
+            "columnName": "knownVulnerabilities",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastUpdateTimestamp",
+            "columnName": "lastUpdateTimestamp",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isOutdated",
+            "columnName": "isOutdated",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "detailJson",
+            "columnName": "detailJson",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "projectPath",
+            "dependencyKey"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '32bac3c0ddd9ac8a7d21a07e4d6242a3')"
+    ]
+  }
+}

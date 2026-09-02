@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="app_name">Weaver</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_back">Back</string>
+    <string name="unknown_route">Unknown route: %1$s</string>
+
+    <!-- Home Screen -->
+    <string name="home_title_projects">Projects</string>
+    <string name="home_subtitle_manage_codebases">Manage and analyze your codebases</string>
+    <string name="home_search_placeholder">Search projects...</string>
+    <string name="home_action_open_project">Open Project</string>
+    <string name="home_empty_search">No projects match your search.</string>
+    
+    <!-- Home - Empty State -->
+    <string name="home_empty_title">No Projects Yet</string>
+    <string name="home_empty_subtitle">Open a local project directory to get started.</string>
+    <string name="home_empty_action_open_first">Open First Project</string>
+    
+    <!-- Home - Status Indicator -->
+    <string name="status_indicator_ready_char">P</string>
+    <string name="status_indicator_error_char">!</string>
+    
+    <!-- Home - Status Label -->
+    <string name="status_label_ready">Ready</string>
+    <string name="status_label_error">Error</string>
+    <string name="status_label_building_db">Building DB...</string>
+    <string name="status_label_initializing">Initializing...</string>
+
+    <!-- Home - Project Card -->
+    <string name="project_card_menu_desc">Menu</string>
+    <string name="project_card_action_recreate_db">Recreate Database</string>
+    <string name="project_card_action_delete">Delete Project</string>
+
+    <!-- Workspace Header -->
+    <string name="workspace_nav_projects_back">‹ Projects</string>
+    <string name="workspace_default_title">Workspace</string>
+    <string name="workspace_status_analyzing">Analyzing...</string>
+    <string name="workspace_status_completed">Analysis Completed</string>
+    <string name="workspace_status_failed">Analysis Failed</string>
+    <string name="workspace_status_ready">Ready</string>
+    <string name="workspace_action_run_analysis">Run Analysis</string>
+
+    <!-- Workspace - Call Graph View -->
+    <string name="call_graph_total_relationships">Total Relationships: %1$d</string>
+    <string name="call_graph_relationship_breakdown">Direct: %1$d · Polymorphic: %2$d</string>
+    <string name="call_graph_caller">Caller</string>
+    <string name="call_graph_relation">Relation</string>
+    <string name="call_graph_callee">Callee</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_tool_codeql">CodeQL</string>
+    <string name="settings_tool_gradle">Gradle</string>
+    <string name="settings_tool_maven">Maven</string>
+    <string name="settings_tool_grype">Grype</string>
+    <string name="settings_action_back_to_home">Back to Home</string>
+    
+    <!-- Settings - Tool Status -->
+    <string name="tool_status_click_to_set_path">Click to set path</string>
+
+    <!-- Workspace Empty States -->
+    <string name="workspace_empty_call_graph">Run analysis to generate Call Graph.</string>
+    <string name="workspace_empty_dependency">Run analysis to generate Dependency Tree.</string>
+    <string name="workspace_empty_vulnerability">Run analysis to scan for vulnerabilities.</string>
+
+    <!-- Vulnerability/Issue Details -->
+    <string name="vulnerability_package_label">Package: %1$s</string>
+    <string name="vulnerability_type_label">(%1$s)</string>
+    <string name="issue_line_label">Line %1$d</string>
+    <string name="issue_file_label">File: %1$s</string>
+    <string name="call_graph_arrow"> → </string>
+    
+    <!-- Tabs -->
+    <string name="workspace_tab_call_graph">Call Graph</string>
+    <string name="workspace_tab_dependency">Dependency</string>
+    <string name="workspace_tab_vulnerability">Vulnerability</string>
+
+    <!-- Console -->
+    <string name="console_ready">Ready</string>
+
+    <!-- Error Messages -->
+    <string name="error_project_directory_not_found">Project directory not found</string>
+    <string name="error_unsupported_project_type">Unsupported project type. Only Gradle and Maven are supported.</string>
+    <string name="error_report_file_not_found">Report file not found: %1$s</string>
+    <string name="error_analysis_execution_failed">Analysis execution failed: %1$s</string>
+    <string name="error_database_not_found">CodeQL database not found. Please run analysis first.</string>
+    <string name="error_database_creation_failed">Failed to create CodeQL database</string>
+    <string name="error_query_file_not_found">CodeQL query file not found</string>
+    <string name="error_bqrs_decode_failed">Failed to decode BQRS results</string>
+</resources>
